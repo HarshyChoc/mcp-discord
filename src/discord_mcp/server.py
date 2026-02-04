@@ -44,6 +44,10 @@ discord_client = None
 async def on_ready():
     global discord_client
     discord_client = bot
+    await bot.change_presence(
+        status=discord.Status.online,
+        activity=discord.Activity(type=discord.ActivityType.watching, name="MCP commands")
+    )
     logger.info(f"Logged in as {bot.user.name}")
 
 # Helper function to ensure Discord client is ready
