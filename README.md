@@ -1,7 +1,7 @@
 # Discord MCP Server
 
 [![smithery badge](https://smithery.ai/badge/@hanweg/mcp-discord)](https://smithery.ai/server/@hanweg/mcp-discord)
-A Model Context Protocol (MCP) server that provides Discord integration capabilities to MCP clients like Claude Desktop.
+A Model Context Protocol (MCP) server that provides Discord integration capabilities to MCP clients like Claude Desktop and Claude Code.
 
 <a href="https://glama.ai/mcp/servers/wvwjgcnppa"><img width="380" height="200" src="https://glama.ai/mcp/servers/wvwjgcnppa/badge" alt="mcp-discord MCP server" /></a>
 
@@ -57,7 +57,11 @@ uv venv
 uv pip install -e .
 ```
 
-3. Configure Claude Desktop (`%APPDATA%\Claude\claude_desktop_config.json` on Windows, `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS):
+3. Configure your MCP client:
+
+### Claude Desktop
+
+Add the following to your Claude Desktop config (`%APPDATA%\Claude\claude_desktop_config.json` on Windows, `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS):
 ```json
     "discord": {
       "command": "uv",
@@ -71,6 +75,42 @@ uv pip install -e .
         "DISCORD_TOKEN": "your_bot_token"
       }
     }
+```
+
+### Claude Code (Terminal)
+
+Add the MCP server using the Claude Code CLI:
+
+```bash
+claude mcp add discord -- uv --directory /PATH/TO/mcp-discord run mcp-discord
+```
+
+Then set the Discord token as an environment variable before launching Claude Code:
+
+```bash
+export DISCORD_TOKEN="your_bot_token"
+claude
+```
+
+Alternatively, you can add the server configuration directly to your Claude Code settings file (`~/.claude/settings.json` or project-level `.claude/settings.json`):
+
+```json
+{
+  "mcpServers": {
+    "discord": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/PATH/TO/mcp-discord",
+        "run",
+        "mcp-discord"
+      ],
+      "env": {
+        "DISCORD_TOKEN": "your_bot_token"
+      }
+    }
+  }
+}
 ```
 
 ### Installing via Smithery
